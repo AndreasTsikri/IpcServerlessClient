@@ -1,0 +1,10 @@
+Reader(or consumer) --> reads the segment
+
+Writer(or producer) --> writes on the segment
+
+- make reader simple --> just wait for the condition and print the message to console
+
+- make writer simple --> just wait for user input if user put input delete the console line(to remove the input aswe dont want dublicates)
+
+--> clean Shared sEGMENT EVEN IF user interrupts
+--> reader is 

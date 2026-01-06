@@ -73,9 +73,6 @@ void IPCClient::cleanup() {
 int IPCClient::run() {
 	try {
 		//shm_manager_ = new SharedMemorySegment(client_id_);
-		//ThreadSafeOutput::printLine("Memory Manager Created ok!! Initializing Threads");
-		//reader_thread_ = new ReaderThread(*shm_manager_);
-		//writer_thread_ = new WriterThread(*shm_manager_);
 		ThreadSafeOutput::printLine("Starting IPC Client: " + client_id_);
 
 		reader_thread_ = new ReaderThread();
@@ -85,11 +82,10 @@ int IPCClient::run() {
 
 		writer_thread_ = new WriterThread(client_id_);
 		ThreadSafeOutput::printLine("WRITER : Initialized");
-		
+
 		reader_thread_->start();
 		writer_thread_->start();
 
-		//std::this_thread::sleep_for(std::chrono::milliseconds(9000));
 		while(!shouldStop() && writer_thread_->isRunning() && reader_thread_->isRunning()){
 		}
 
@@ -98,6 +94,5 @@ int IPCClient::run() {
 		cleanup();
 		return 1;
 	}
-	ThreadSafeOutput::printLine("TRY CLEANUP!!");
 	return 0;
 }

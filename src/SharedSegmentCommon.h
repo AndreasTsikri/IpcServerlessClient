@@ -11,12 +11,15 @@
 //const char* COND_VAR_NAME = "IPCConditionVar";
 
 namespace SharedSegmentCommon{
+	constexpr const char* SEG_NAME  = "IPCMessageSegment";
+	constexpr const char* OBJ_NAME  = "IPCMessageSegment";
+	constexpr const uint32_t SEG_SIZE  = 65536; //65kb 
 	inline void init(bip::managed_shared_memory& shm, SharedMessageData*& d)
 	{
-		const char *seg_name = "test_segment";
-		const char *obj_name = "test_obj";
-		bip::managed_shared_memory managed_shm(bip::open_or_create, seg_name, 65536);
-		SharedMessageData* data = managed_shm.find_or_construct<SharedMessageData>(obj_name)();
+		//const char *seg_name = "test_segment";
+		//const char *obj_name = "test_obj";
+		bip::managed_shared_memory managed_shm(bip::open_or_create, SEG_NAME, SEG_SIZE);
+		SharedMessageData* data = managed_shm.find_or_construct<SharedMessageData>(OBJ_NAME)();
 		shm = std::move(managed_shm);
 		d = data;
 	}
@@ -47,15 +50,15 @@ namespace SharedSegmentCommon{
 		}
 		return readMessage;
 	}
-	inline void removeSegment(SharedMessageData* d, const char seg_name[]){
+	inline void removeSegment(SharedMessageData* d){
 		bip::scoped_lock<bip::interprocess_mutex> lock(d->mutex);
 		if(d->clientCounter > 1)	
 		{	
-			std::cout << "DECRESED CLIENT" << std::endl;
+			std::cout << "DECREASED CLIENT" << std::endl;
 			d->clientCounter--;
 			return;
 		}
-		bip::shared_memory_object::remove(seg_name);
+		bip::shared_memory_object::remove(SEG_NAME);
 	}
 	inline void fillSegment(SharedMessageData* d, const char src[], const char sndr[]){
 		bip::scoped_lock<bip::interprocess_mutex> lock(d->mutex);

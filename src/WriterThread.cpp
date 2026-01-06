@@ -19,7 +19,7 @@ WriterThread::WriterThread(std::string& client_id){
 WriterThread::~WriterThread() {
 	stop();
 	if(data_){
-		SharedSegmentCommon::removeSegment(data_, "test_segment");
+		SharedSegmentCommon::removeSegment(data_);
 		data_->cond_var.notify_all();
 	}
 	join();

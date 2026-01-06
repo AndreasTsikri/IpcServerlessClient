@@ -1,7 +1,8 @@
 # IPC Client Application
 
 A simple Inter-Process Communication (IPC) console application using Boost.Interprocess.
-An extensive use of an openCode LLM agent(Mini Max M2 & Big Pickle) has been made. The agent output the initial skeleton of the project which was not working but was good enough for scaffolding and initial implementation. Check this for similar project with bare minimum implementation
+An extensive use of an openCode LLM agent(Mini Max M2 & Big Pickle) has been made. The agent output the initial skeleton of the project which was not working but was good enough for scaffolding and initial implementation. Check [this](https://github.com/AndreasTsikri/IpcServerlessApp) for similar project with bare minimum implementation
+
 ## Features
 
 - Multiple clients can exchange messages via shared memory
@@ -14,8 +15,9 @@ An extensive use of an openCode LLM agent(Mini Max M2 & Big Pickle) has been mad
 
 - C++17 or newer
 - Boost libraries (interprocess, thread, system)
-- CMake 3.10 or newer
-- POSIX-compliant system (Linux, macOS)
+(- CMake 3.10 or newer)
+- make 4.3
+- POSIX-compliant system (Linux, macOS) - not tested on windows
 
 ## Building
 
@@ -43,13 +45,13 @@ Example:
 ### Shared Memory Structure
 - Mutex for synchronized access
 - Condition variable for efficient thread signaling
-- Message counter (uint64_t)
-- Message buffer (256 chars)
+- Message counter (size_t)
+- Message buffer (100 chars)
 - Sender ID (32 chars)
 
 ### Classes
 
-1. **SharedMemorySegment** - Manages shared memory lifecycle
+1. **SharedSegmentCommon** - Manages shared memory operations - lifecycle of memory segment is handle by each thread class`
 2. **ReaderThread** - Monitors and displays incoming messages
 3. **WriterThread** - Captures and sends user input
 4. **IPCClient** - Coordinates all components

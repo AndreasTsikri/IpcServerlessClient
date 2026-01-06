@@ -11,7 +11,7 @@
 class ReaderThread {
 public:
     //ReaderThread(SharedMemorySegment& shm_segment );
-    ReaderThread(std::string& sender);
+    ReaderThread();
     ~ReaderThread();
 
     void start();
@@ -24,9 +24,6 @@ private:
     void run();
     void displayMessage(const std::string& sender, const std::string& content, uint64_t message_id);
 
-	void initializeSegment(SharedMessageData* data);
-    bool readSegment(SharedMessageData* data, size_t& local_counter);
-   //SharedMemorySegment& shm_manager_;
     std::thread thread_;
     std::atomic<bool> running_{false};
     std::string client_id_;

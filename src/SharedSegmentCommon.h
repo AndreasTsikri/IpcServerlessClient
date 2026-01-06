@@ -4,6 +4,12 @@
 #include <iostream>
 #include "SharedMemorySegment.h"
 #include "ThreadSafeOutput.h"
+
+//const char* SEGMENT_NAME  = "IPCMessageSegment";
+//const char* OBJ_SEGM_NAME  = "ObjectSegment";
+//const char* MUTEX_NAME    = "IPCMessageMutex";
+//const char* COND_VAR_NAME = "IPCConditionVar";
+
 namespace SharedSegmentCommon{
 	inline void init(bip::managed_shared_memory& shm, SharedMessageData*& d)
 	{

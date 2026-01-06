@@ -22,7 +22,7 @@ private:
     void cleanup();
 
     std::string client_id_;
-    SharedMemorySegment* shm_manager_;
+    //SharedMemorySegment* shm_manager_;
     ReaderThread* reader_thread_;
     WriterThread* writer_thread_;
     

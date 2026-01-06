@@ -5,7 +5,7 @@
 
 #include "SharedSegmentCommon.h"
 
-ReaderThread::ReaderThread(std::string& sender){
+ReaderThread::ReaderThread(){
 	try{
 		SharedSegmentCommon::init(managed_shm_, data_);
 		SharedSegmentCommon::initializeSegment(data_, true);

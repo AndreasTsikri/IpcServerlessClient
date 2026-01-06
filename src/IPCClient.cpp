@@ -9,7 +9,7 @@ IPCClient* IPCClient::instance_ = nullptr;
 
 IPCClient::IPCClient(const std::string& client_id)
 	: client_id_(client_id),
-	shm_manager_(nullptr), 
+	//shm_manager_(nullptr), 
 	reader_thread_(nullptr),
 	writer_thread_(nullptr) {
 		instance_ = this;
@@ -78,7 +78,7 @@ int IPCClient::run() {
 		//writer_thread_ = new WriterThread(*shm_manager_);
 		ThreadSafeOutput::printLine("Starting IPC Client: " + client_id_);
 
-		reader_thread_ = new ReaderThread(client_id_);
+		reader_thread_ = new ReaderThread();
 		ThreadSafeOutput::printLine("READER : Initialized");
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));

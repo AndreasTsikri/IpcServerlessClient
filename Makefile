@@ -4,7 +4,7 @@ LDFLAGS = -lboost_thread -lboost_system -pthread
 
 SRC = src/main.cpp src/SharedMemorySegment.cpp src/ReaderThread.cpp src/WriterThread.cpp src/IPCClient.cpp src/ThreadSafeOutput.cpp src/SharedSegmentCommon.cpp
 OBJ = $(SRC:.cpp=.o)
-TARGET = IPCClient
+TARGET = build/IPCClient
 
 TEST_SRC = test/test_ipc.cpp
 TEST_OBJ = $(TEST_SRC:.cpp=.o)

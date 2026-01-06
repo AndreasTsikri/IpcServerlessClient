@@ -20,11 +20,10 @@ An extensive use of an openCode LLM agent(Mini Max M2 & Big Pickle) has been mad
 - POSIX-compliant system (Linux, macOS) - not tested on windows
 
 ## Building
-
+Go to project root :
 ```bash
-mkdir build && cd build
-cmake ..
-make
+mkdir build 
+make clean && make
 ```
 
 ## Running
@@ -35,9 +34,9 @@ make
 
 Example:
 ```bash
-./IPCClient Alice &
-./IPCClient Bob
-./IPCClient Charlie
+./build/IPCClient Alice &
+./build/IPCClient Bob
+./build/IPCClient Charlie
 ```
 
 ## Architecture

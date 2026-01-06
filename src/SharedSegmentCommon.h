@@ -14,7 +14,6 @@ namespace SharedSegmentCommon{
 		shm = std::move(managed_shm);
 		d = data;
 	}
-
 	inline void initializeSegment(SharedMessageData* d, bool updateClCounter){
 		if(!d) throw("Message Segment must not be null");
 		bip::scoped_lock<bip::interprocess_mutex> lock(d->mutex);
@@ -24,7 +23,7 @@ namespace SharedSegmentCommon{
 			return;
 		Message m{};
 		d->counter       = 0;
-		memset(d->sender_id, 0, sizeof(d->sender_id));
+		memset(m.sender, 0, sizeof(m.sender));
 		memset(m.message, 0, sizeof(m.message));
 		std::fill(std::begin(d->msgs),std::end(d->msgs), m);
 	} 
@@ -37,7 +36,7 @@ namespace SharedSegmentCommon{
 			//std::cout << "Local counter is:  " << local_counter << std::endl; 
 			//std::cout << "Shared counter is:  " << d->counter << std::endl; 
 			//std::cout << "THE MESSAGE IS : "<< d->msgs[local_counter].message << std::endl;
-			ThreadSafeOutput::printPrompt("User:");
+			ThreadSafeOutput::printPrompt(d->msgs[local_counter].sender);
 			std::cout <<  d->msgs[local_counter++].message << std::endl;
 		}
 		return readMessage;
@@ -52,14 +51,19 @@ namespace SharedSegmentCommon{
 		}
 		bip::shared_memory_object::remove(seg_name);
 	}
-	inline void fillSegment(SharedMessageData* d, const char src[]){
+	inline void fillSegment(SharedMessageData* d, const char src[], const char sndr[]){
 		bip::scoped_lock<bip::interprocess_mutex> lock(d->mutex);
 		auto pos = d->counter;
-		std::strncpy(d->msgs[pos].message, src, sizeof(d->msgs[pos].message) - 1);
-		d->msgs[pos].message[99] = '\0';
+		size_t ms_size = sizeof(d->msgs[pos].message);
+		size_t s_size  = sizeof(d->msgs[pos].sender);
+		std::strncpy(d->msgs[pos].message, src, ms_size - 1);
+		std::strncpy(d->msgs[pos].sender, sndr, s_size - 1);
+		d->msgs[pos].message[ms_size - 1] = '\0';
+		d->msgs[pos].sender[s_size - 1]   = '\0';
 		d->counter++;
 		d->cond_var.notify_all();
 		//std::cout << "WRITE WRITTEN : " << src << std::endl;
 	}
+
 }
 #endif//SHARED_SEGMENT_COMMON_H

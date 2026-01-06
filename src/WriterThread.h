@@ -11,7 +11,7 @@
 class WriterThread {
 public:
     //WriterThread(SharedMemorySegment& shm_segment);
-    WriterThread();
+    WriterThread(std::string& sender);
     ~WriterThread();
 
     void start();

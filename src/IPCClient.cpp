@@ -78,12 +78,12 @@ int IPCClient::run() {
 		//writer_thread_ = new WriterThread(*shm_manager_);
 		ThreadSafeOutput::printLine("Starting IPC Client: " + client_id_);
 
-		reader_thread_ = new ReaderThread();
+		reader_thread_ = new ReaderThread(client_id_);
 		ThreadSafeOutput::printLine("READER : Initialized");
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
-		writer_thread_ = new WriterThread();
+		writer_thread_ = new WriterThread(client_id_);
 		ThreadSafeOutput::printLine("WRITER : Initialized");
 		
 		reader_thread_->start();

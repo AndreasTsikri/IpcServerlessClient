@@ -5,10 +5,11 @@
 #include <cstring>
 #include "SharedSegmentCommon.h"
 
-WriterThread::WriterThread(){
+WriterThread::WriterThread(std::string& client_id){
 	try{
 		SharedSegmentCommon::init(managed_shm_, data_);
 		SharedSegmentCommon::initializeSegment(data_, false);
+		client_id_ = client_id;
 	}catch (const std::exception& ex) { 
 		std::cout << "An exception occured in writer thread (Initialization) : " << ex.what()<< std::endl;
 		throw;
@@ -53,7 +54,7 @@ void WriterThread::waitUpdateSegment(SharedMessageData* d){
 			break;
 		}
 		if(!input.empty()) 
-			SharedSegmentCommon::fillSegment(d, input.c_str());
+			SharedSegmentCommon::fillSegment(d, input.c_str(), client_id_.c_str());
 	}
 }
 void WriterThread::run() {

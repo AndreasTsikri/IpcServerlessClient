@@ -11,7 +11,7 @@
 class ReaderThread {
 public:
     //ReaderThread(SharedMemorySegment& shm_segment );
-    ReaderThread();
+    ReaderThread(std::string& sender);
     ~ReaderThread();
 
     void start();

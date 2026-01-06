@@ -16,13 +16,13 @@ namespace bip = boost::interprocess;
 
 struct Message{
 	char message[100];
+	char sender[32];
 };
 
 struct SharedMessageData {
 	Message msgs[100];
-	char sender_id[32];
 	size_t counter;//{0};
-
+	char sender_id[32];
 	int clientCounter;//{0};
 	bip::interprocess_mutex mutex;
 	bip::interprocess_condition cond_var;
@@ -50,7 +50,6 @@ class SharedMemorySegment {
 		void shutdown();
 		bool isShuttingDown() const;
 
-		//SharedMessageData* getSegment();
 		void getSegment();
 		void removeSegment(const char * seg_name);
 		void readSegment();
